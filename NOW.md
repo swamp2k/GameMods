@@ -1,21 +1,25 @@
 # Session bookmark
 
 ## Doing
-Completed unifying agent documentation on `chore/unify-agent-docs` (awaiting review/merge).
+Completed. No further work requested.
 
 ## State
-- Unified agent documentation on `chore/unify-agent-docs` (branched from `main` at `9da870f`): consolidated verified repository layout, build instructions, and session rules into `AGENTS.md` as the single source of truth; replaced `CLAUDE.md` with the `@AGENTS.md` pointer; created `docs/AGENT_LOG.md`.
-- Dropped the previous rule requiring `AGENTS.md` and `CLAUDE.md` to remain byte-for-byte identical, as `CLAUDE.md` now points to `AGENTS.md`.
-- The repository contains one mod: `Subnautica-VRCheatMenu`, targeting `.NET Framework 4.7.2` (`net472`) with BepInEx 5, `0Harmony`, `SubmersedVR`, `SteamVR`, and local Subnautica managed assemblies (`D:\SteamLibrary\steamapps\common\Subnautica\` by default, overridable via `-p:SubnauticaDir=...`).
-- `Plugin.cs` `[BepInPlugin]` and `VRCheatMenu.csproj` `<Version>` both declare `1.3.0`. A prebuilt DLL is tracked at `Subnautica-VRCheatMenu/dist/VRCheatMenu/VRCheatMenu.dll`; its correspondence to current source remains unverified and unrebuilt.
-- `MenuConfig.Load` replaces config files whose `# defaults-version:` marker is missing and overwrites the single `.old` backup; custom entries require manual copying, as documented in `Subnautica-VRCheatMenu/README.md`.
-- No `HANDOVER.md`, nested instruction files, checked-in test suite, linter, or CI configuration exist in the repository.
+- Rechecked repository root, both instruction files on the PR branch, root/project READMEs, source files (`Plugin.cs`, `MenuConfig.cs`, `.csproj`), recent commits, and open PRs on 2026-11-04. Root `main` still lacks AGENTS.md, CLAUDE.md, NOW.md and HANDOVER.md; PR #1 supplies the first three. Its AGENTS.md and CLAUDE.md have matching blob SHAs and required session rules.
+- PR #1 is ready to merge and contains the 1.3.0 metadata correction plus synchronized instructions/bookmark. Code remains unbuilt and untested in VR here.
+- Reviewed main at `a9f392303c94913470f1c7dfbfc40e77eb1b8f76`, both README files, all three source/project files, recent commits, and open pull requests on 2026-11-02.
+- Neither root AGENTS.md nor CLAUDE.md existed. Added identical files with session-start, bookmark-update, and synchronization rules. No HANDOVER.md, NOW.md, or nested instruction files existed in the inspected tree.
+- The repository contains one mod: Subnautica-VRCheatMenu, targeting .NET Framework 4.7.2 with BepInEx 5, SubmersedVR, SteamVR, and local game assemblies. A distributable DLL is tracked under dist/; its correspondence to current source has not been verified.
+- All four existing commits are dated 2026-10-06. The latest adds version 1.3.0 toggles and automatic button-file upgrades; earlier commits added 1.2.0 and 1.1.0.
+- Fixed the confirmed version mismatch: Plugin.cs BepInPlugin now declares 1.3.0, matching VRCheatMenu.csproj. Verified the source change is limited to the version attribute.
+- MenuConfig.Load replaces files whose default-version marker is missing and overwrites the single .old backup. Customizations require manual copying, as documented; recovery across repeated upgrades is a candidate for later review.
+- No open PRs existed before this documentation change. No checked-in test suite, CI configuration, contribution guide, or PR template was found; repository rulesets returned an empty list.
+- The documentation and version metadata fix are published on `docs/session-bookmark-2026-11-02` in PR #1. The distributed DLL has not been rebuilt.
 
 ## Next step
-Review `chore/unify-agent-docs` and merge to `main` if approved.
+done
 
 ## Blocked by
-None for documentation work. Build (`dotnet` + Windows game/BepInEx assemblies) and SteamVR runtime validation remain unverified in this environment and out of scope.
+None for the requested work. Build and SteamVR runtime validation remain unverified, and the tracked distribution DLL has not been rebuilt; these are accepted as out of scope.
 
 ## Updated
-2026-11-30
+2026-11-04
